@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Font options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f7f1dc; --ink: #1b2a78; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  .label { padding: 10px 24px; background: var(--ink); color: var(--paper); font: 500 14px/1.4 system-ui, sans-serif; letter-spacing: .04em; }
+  .label b { font-size: 18px; margin-right: 12px; }
+  .opt { border-bottom: 2px solid var(--ink); margin-bottom: 64px; }
+  header { padding: 10px 24px; border-bottom: 2px solid var(--ink); }
+  .menu div { padding: 2px 24px; border-bottom: 2px solid var(--ink); }
+  .menu div.page { background: var(--ink); color: var(--paper); border-bottom-color: var(--paper); }
+  .project { padding: 48px 24px 40px; }
+  .project h2 { margin-bottom: 4px; }
+  .project p { max-width: 900px; margin-top: 24px; }
+  .caption { margin-top: 20px; font-size: 14px; }
+
+  /* 1 — Editorial */
+  .o1 header { font: 400 26px 'Instrument Serif', serif; }
+  .o1 .menu { font: 400 34px/1.25 'Instrument Serif', serif; }
+  .o1 h2 { font: 400 64px/1 'Instrument Serif', serif; }
+  .o1 h3 { font: italic 400 30px 'Instrument Serif', serif; }
+  .o1 p { font: 400 21px/1.55 'Inter', sans-serif; }
+  .o1 .caption { font-family: 'Inter', sans-serif; }
+
+  /* 2 — Swiss */
+  .o2 header { font: 600 20px 'Inter Tight', sans-serif; letter-spacing: -.01em; }
+  .o2 .menu { font: 500 30px/1.3 'Inter Tight', sans-serif; letter-spacing: -.02em; text-transform: uppercase; }
+  .o2 h2 { font: 600 60px/1 'Inter Tight', sans-serif; letter-spacing: -.035em; text-transform: uppercase; }
+  .o2 h3 { font: 400 15px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .06em; margin-top: 10px; }
+  .o2 p { font: 400 21px/1.5 'Inter Tight', sans-serif; }
+  .o2 .caption { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+
+  /* 3 — Typewriter */
+  .o3 header { font: 500 18px 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+  .o3 .menu { font: 400 26px/1.4 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .02em; }
+  .o3 h2 { font: 500 46px/1.05 'DM Mono', monospace; text-transform: uppercase; letter-spacing: -.02em; }
+  .o3 h3 { font: italic 400 26px 'Newsreader', serif; margin-top: 6px; }
+  .o3 p { font: 400 22px/1.55 'Newsreader', serif; }
+  .o3 .caption { font-family: 'DM Mono', monospace; }
+</style>
+</head>
+<body>
+
+<template id="sample">
+  <header>Alma Alloro</header>
+  <div class="menu">
+    <div>Textile Market</div>
+    <div>Dont Look Back</div>
+    <div>The Day the City Wall Unraveled</div>
+    <div class="page">about</div>
+    <div class="page">texts</div>
+  </div>
+  <div class="project">
+    <h2>Textile Market</h2>
+    <h3>Textile | 2022</h3>
+    <p>Textile Market is an experiment featuring a selection of my textile patchwork works, created using repurposed and discarded materials, in accordance with the principles of zero-waste, in a new performative yet utilitarian format.</p>
+    <div class="caption">A screenshot of Dont Look Back's interface &rarr; Visit site</div>
+  </div>
+</template>
+
+<div class="label"><b>1 · Editorial</b> Instrument Serif + Inter: gallery catalogue, quietly elegant</div>
+<section class="opt o1"></section>
+
+<div class="label"><b>2 · Swiss</b> Inter Tight + IBM Plex Mono: tight uppercase grotesk, closest to the current look</div>
+<section class="opt o2"></section>
+
+<div class="label"><b>3 · Typewriter</b> DM Mono + Newsreader: monospace headings, book-serif text</div>
+<section class="opt o3"></section>
+
+<script>
+  const t = document.getElementById('sample');
+  document.querySelectorAll('.opt').forEach(s => s.appendChild(t.content.cloneNode(true)));
+</script>
+</body>
+</html>
