@@ -1,0 +1,682 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@100&family=Exo+2:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600&family=Major+Mono+Display&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+body {
+  font-size: 24px;
+  font-family: "Helvetica Neue",Helvetica,Arial,"Lucida Grande",sans-serif;
+  font-weight: 400;
+  /* background-color: #b47f97; */
+  /* background-color: #ffafa9; */
+  background-color: #cbcbcb;
+  color: #1600ed;
+  line-height: 1.5;
+  /* margin: 0 24px; */
+  /* overflow-x: hidden; */
+}
+
+
+/* css for news */
+
+.news {
+padding: 48px 12px;
+background-color: #ffb4e6;
+border-bottom: 2px solid #1600ed;
+}
+
+/* css for info */
+.textile_market {
+  background-image: url("textile_market.jpg");
+    background-size: cover;
+   background-position-y: 95%;
+    background-repeat: no-repeat;
+width: 100%;
+height: 240px;
+}
+
+
+
+.info {
+margin: 96px auto 12px auto;
+/* max-width: 960px; */
+font-size: 16px;
+padding: 8px 12px 24px 12px;
+border: 4px dotted #0f00ee;
+}
+
+/* begin css for header widescreen 2022 */
+
+header {
+  position: fixed;
+  background-color: #fafafa;
+  /* background-color: #ffc335; */
+  top: 0;
+  right: 0;
+  width: 100%;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  border-bottom: 2px solid #1600ed;
+}
+
+h1 {
+  font-family: 'Major Mono Display', monospace;
+  font-weight: 900;
+}
+
+/* nav {
+  width: 260px;
+  display:flex;
+  justify-content: flex-end;
+
+} */
+
+a:hover {
+  /* color: #d50c0c; */
+}
+
+.linklist h2:hover {
+  background-color: #ef5555;
+  font-style:oblique;
+  transition: ease-in-out 0.4s;
+}
+
+p {
+  color: #1600ed;
+}
+
+img {
+  border: 2px solid #1600ed;
+}
+
+.backto {
+  padding: 24px;
+}
+
+.backto a:hover {
+  font-style:italic;
+  transition: ease-in-out 0.5s;
+}
+
+.project_text h5 {
+margin-left: 24px;
+color: #1600ed;
+font-style: italic;
+}
+.nav_item {
+  padding-left: 24px;
+  text-align: right;
+}
+.nav_item  a {
+  /* color: #847d47; */
+}
+
+/* h1 {
+width: 260px;
+} */
+
+.menu {
+/* width: 260px; */
+text-align:right;
+}
+
+
+/* ENDED */
+
+/* begin css for projects section widescreen 2022 */
+
+.project {
+  padding-top: 48px;
+  border-bottom: 2px dotted #1600ed;
+  padding-bottom: 96px;
+}
+
+.title {
+  margin-top: 48px;
+  /* font-size: 64px; */
+  /* background-color:#dadada; */
+  padding-left: 24px;
+  /* border-top: 2px solid #000;
+  border-bottom: 2px solid #000; */
+  /* height: 120px; */
+}
+
+h2 {
+  font-weight: 500;
+  color: #1600ed;
+  font-size: 44px;
+}
+
+.title h2 {
+  /* border-bottom: 2px solid #1600ed; */
+}
+
+h3 {
+  font-size: 36px;
+  font-weight:200;
+  margin-left: 24px;
+  color: #1600ed;
+  /* margin-top: 24px; */
+}
+
+
+.banner  {
+  margin-top: 48px;
+  /* margin-bottom: 96px; */
+  width: 100%;
+  height: calc(100vh - 300px);
+  background-position: center;
+  background-size: cover;
+  border-top: 3px solid;
+  border-bottom: 3px solid;
+}
+.bannermasks {
+  background-image:url(mask6.jpg);
+}
+
+.bannertextile-market {
+  background-image:url(textile5.jpg);
+}
+
+.banner1 {
+  background-image:url(textilefactory1.jpeg);
+}
+
+.banner2 {
+  background-image:url(bigscreen_hero.jpg);
+}
+
+.banner3 {
+  background-image:url(maskbw7.gif);
+}
+
+.banner4 {
+  background-image:url(remixing_hero.jpg);
+}
+
+.banner5 {
+  background-image:url(10second_hero.jpeg);
+  }
+
+.project_text{
+  /* column-count: 2; */
+  font-size: 2.3vw;
+  padding: 0 24px;
+  margin-top: 24px;
+  font-weight: 500;
+}
+.five_gifs_raw img {
+  width:10%;
+}
+
+.row_one_images {
+    /* margin-top: 48px; */
+}
+.browser_bar {
+  background-color: #fff;
+  border-left: 2px solid #1600ed;
+  border-right: 2px solid #1600ed;
+  border-top: 2px solid #1600ed;
+  /* -webkit-box-shadow: 7px 7px 0 #ccc; */
+  width: 100%;
+  height:32px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.circle {
+  width: 16px;
+  height: 16px;
+  background-color: #ffd9d9;
+  border: 2px solid #1600ed;
+  margin: 0 5px;
+  border-radius: 50%;
+}
+.row_two_images  {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin: 12px auto;
+}
+
+.row_three_images {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin: 24px;
+  flex-wrap: wrap;
+
+}
+
+.row_three_images img{
+  margin:12px;
+  /* width: 360px; */
+}
+
+.two {
+  margin:12px ;
+}
+
+.two1   {
+  padding-left: 12px;
+}
+.two2  {
+  padding-right: 12px;
+}
+.row_two_images img {
+  /* height:315px; */
+  /* margin:12px; */
+}
+
+.row_three_images {
+  /* width: 100%; */
+  display: flex;
+  justify-content: space-between;
+  margin: 24px auto;
+  padding: 48px;
+}
+
+.half {
+  width: 50%;
+  margin:12px;
+  text-align: center;
+}
+
+.profile_pic {
+  margin-bottom: 24px;
+  width: 75%;
+}
+
+
+
+/* ENDED */
+
+/* begin CSS for Single image */
+
+.screenshot_web {
+  margin: 24px;
+  text-align: center;
+}
+
+.screenshot_web img {
+border-left: 2px solid #1600ed;
+border-right: 2px solid #1600ed;
+border-bottom: 2px solid #1600ed;
+}
+
+.single {
+  text-align: center;
+      margin: 0 auto;
+      /* width: 749px; */
+      /* height: calc(100vh - 360px); */
+      width:100%;
+      padding: 24px;
+}
+
+.single img {
+        height: calc(100vh - 128px);
+}
+
+.screenshot_web p {
+  text-align: left;
+  font-size:16px;
+  margin-left: 12px;
+  padding: 6px 0 12px 0;
+}
+
+/* ENDED */
+
+.link {
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 96px auto;
+}
+
+.link a {
+  border-bottom: 2px solid #1600ed;
+  text-decoration: none;
+}
+
+ a:visited {
+text-decoration: none;
+color: #1600ed;
+}
+
+
+/* css for footer */
+
+footer {
+  padding: 24px;
+  font-size: 16px;
+  line-height: 1.8;
+  background-color: #ffd4d4;
+}
+
+/* ENDED */
+/* begin css for about section widescreen 2022 */
+
+.about_slide {
+  display: block;
+  margin-top: 48px;
+  background-color: #1d1ded;
+  color: #ffbef1;
+
+}
+
+.about_text {
+margin: 0 auto;
+max-width: 100%;
+column-count: 2;
+padding: 96px 48px 48px 48px;
+}
+
+.about_text a {
+color: #ff98c3;
+border-bottom: 1px solid #ff98c3;
+}
+
+.about_text span {
+  font-style:italic;
+  line-height:1;
+}
+
+
+.linklist {
+  margin-top: 48px;
+  font-size: 24px;
+  /* height: calc(100vh - 96px); */
+  background-color: #ffc235;
+}
+
+.linklist h2 {
+  border-bottom: 2px solid;
+  padding: 0 24px;
+  font-size: 36px;
+}
+
+/* ENDED */
+
+/* begin css for cards section widescreen 2022 */
+
+
+
+/* ENDED */
+
+
+/* css for page text */
+
+
+.link-list-text {
+  margin: 120px 0;
+}
+.link-item {
+  display: flex;
+  border-bottom: 1px solid;
+  padding: 0 24px;
+
+}
+
+.text-brick {
+ /* width: 33%; */
+ padding: 12px;
+}
+
+.author {
+width: 25%;
+padding-right:12px;
+}
+
+.text_title {
+  width: 50%;
+}
+
+.year {
+  width: 25%;
+}
+
+
+
+
+.categories {
+  border-top: 1px solid;
+}
+
+.categories .text-brick {
+  font-size: 16px;
+  /* margin-left: 24px; */
+}
+
+.title-publications {
+  margin: 30px;
+}
+
+/* ENDED */
+
+/* CSS for article and about */
+
+
+.about {
+  margin-top: 48px;
+  max-width: 640px;
+  padding: 24px;
+  font-size: 16px;
+  }
+
+
+.article {
+  margin-top: 96px;
+  margin-bottom: 96px;
+  padding: 24px;
+  max-width: 960px;
+}
+
+.article-title {
+  border-bottom: 1px solid #ef5555;
+  margin-bottom: 96px;
+}
+
+.article h4 {
+  color: #ef5555;
+}
+
+.article h2 {
+  color: #ef5555;
+  line-height: 1.1;
+}
+
+.article h3 {
+  margin: 24px 0;
+  color: #ef5555;
+}
+
+blockquote {
+  margin-left: 24px;
+  font-style: italic;
+}
+
+sup {
+  vertical-align: super;
+  font-size: smaller;
+}
+
+/* begin css for Media queries */
+
+@media (max-width: 1200px) {
+  .single img {
+    height: unset;
+    width: unset;
+}
+}
+
+@media (max-width: 860px) {
+
+  body {
+    margin: 0;
+  }
+
+  header {
+    position: static;
+  }
+
+  .linklist {
+    margin-top: 0;
+    margin-bottom: 120px;
+  }
+
+  .backto {
+    padding: 6px;
+    margin: 12px;
+    border-radius: 94px;
+    font-size: 21px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background-color: rgb(255 217 217 / 11%);
+    color: #ef5555;
+    box-shadow: -23px 25px 47px 30px rgb(255 208 0 / 16%);
+}
+
+a:visited {
+  text-decoration: none;
+  color: unset;
+}
+
+ header {
+  padding: 12px;
+ } 
+  nav {
+    width: 100%;
+  }
+
+.banner {
+  margin: 12px 0;
+  height: 240px;
+}
+
+
+.two2 {
+  padding-right: 0;
+}
+
+  .title {
+    padding-left: 0;
+    text-align: left;
+    margin-left: 12px;
+    font-size: 36px;
+    /* height: 64px; */
+  }
+    .title h2 {
+      width: unset;
+    }
+
+    h2 {
+      font-size: 38px;
+    }
+.row_three_images {
+  padding: 0;
+}
+.row_three_images img {
+    margin: 12px;
+    width: 100%;
+}
+
+.two1 {
+  padding-left: 0;
+}
+
+.project {
+  padding-top: 0;
+  padding-bottom: 24px;
+}
+
+.row_two_images {
+  flex-direction: column;
+}
+
+.project_text {
+    column-count: 1;
+    font-size: 16px;
+    padding: 8px;
+}
+.link {
+  margin: 0 auto;
+}
+
+.single {
+ padding: 12px;
+}
+
+.link-list-text {
+  margin: 0;
+}
+
+.about {
+  margin-top: 12px;
+  margin-bottom: 96px;
+  padding: 12px;
+}
+
+.categories {
+  display: none;
+}
+
+.link-item {
+  flex-direction: column;
+  padding: 12px 0;
+  font-size: 18px;
+}
+
+.author, .text_title, .year {
+width: unset;
+}
+
+.title-publications {
+  border-bottom: 1px solid;
+  padding: 12px;
+  margin: 24px 0;
+}
+
+.author {
+  font-weight: 500;
+}
+
+.article {
+  margin-top: 64px;
+  padding: 12px;
+  font-size: 15px;
+}
+.article h2 {
+  line-height: 1.3;
+  font-size: 36px;
+}
+
+.article-title {
+  margin-bottom: 40px;
+}
+
+.backto {
+  padding: 12px;
+  font-size: 18px;
+}
+
+.linklist h2 {
+  padding: 0 12px;
+   }
+
+   footer {
+    padding: 12px 12px 96px 12px;
+
+}
+
+/* ENDED */
+
+/* begin css for youtube and vimeo styling 2022 */
+.ytp-chrome-top .ytp-show-cards-title {
+  display: none;
+}
+.player .vp-title .vp-title-header .headers{
+  display:none !important;
+}
+/* ENDED */
+
+
