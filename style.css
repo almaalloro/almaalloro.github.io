@@ -1,12 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Bitter:wght@100&family=Exo+2:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600&family=Major+Mono+Display&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+/* ===== Colours =====
+   The whole site uses only these two colours.
+   Change them here and every page updates. */
+:root {
+  --paper: #f7f1dc; /* off-white, slightly yellow: page background */
+  --ink:   #1b2a78; /* dark blue: text, lines, borders */
+}
+
 body {
   font-size: 24px;
   font-family: "Helvetica Neue",Helvetica,Arial,"Lucida Grande",sans-serif;
   font-weight: 400;
-  /* background-color: #b47f97; */
-  /* background-color: #ffafa9; */
-  background-color: #cbcbcb;
-  color: #1600ed;
+  background-color: var(--paper);
+  color: var(--ink);
   line-height: 1.5;
   /* margin: 0 24px; */
   /* overflow-x: hidden; */
@@ -17,8 +24,8 @@ body {
 
 .news {
 padding: 48px 12px;
-background-color: #ffb4e6;
-border-bottom: 2px solid #1600ed;
+background-color: var(--paper);
+border-bottom: 2px solid var(--ink);
 }
 
 /* css for info */
@@ -38,15 +45,14 @@ margin: 96px auto 12px auto;
 /* max-width: 960px; */
 font-size: 16px;
 padding: 8px 12px 24px 12px;
-border: 4px dotted #0f00ee;
+border: 4px dotted var(--ink);
 }
 
 /* begin css for header widescreen 2022 */
 
 header {
   position: fixed;
-  background-color: #fafafa;
-  /* background-color: #ffc335; */
+  background-color: var(--paper);
   top: 0;
   right: 0;
   width: 100%;
@@ -55,7 +61,7 @@ header {
   justify-content: space-between;
   align-items: center;
   height: 48px;
-  border-bottom: 2px solid #1600ed;
+  border-bottom: 2px solid var(--ink);
 }
 
 h1 {
@@ -71,21 +77,21 @@ h1 {
 } */
 
 a:hover {
-  /* color: #d50c0c; */
 }
 
 .linklist h2:hover {
-  background-color: #ef5555;
+  background-color: var(--ink);
+  color: var(--paper);
   font-style:oblique;
   transition: ease-in-out 0.4s;
 }
 
 p {
-  color: #1600ed;
+  color: var(--ink);
 }
 
 img {
-  border: 2px solid #1600ed;
+  border: 2px solid var(--ink);
 }
 
 .backto {
@@ -99,7 +105,7 @@ img {
 
 .project_text h5 {
 margin-left: 24px;
-color: #1600ed;
+color: var(--ink);
 font-style: italic;
 }
 .nav_item {
@@ -107,7 +113,6 @@ font-style: italic;
   text-align: right;
 }
 .nav_item  a {
-  /* color: #847d47; */
 }
 
 /* h1 {
@@ -126,7 +131,7 @@ text-align:right;
 
 .project {
   padding-top: 48px;
-  border-bottom: 2px dotted #1600ed;
+  border-bottom: 2px dotted var(--ink);
   padding-bottom: 96px;
 }
 
@@ -142,19 +147,19 @@ text-align:right;
 
 h2 {
   font-weight: 500;
-  color: #1600ed;
+  color: var(--ink);
   font-size: 44px;
 }
 
 .title h2 {
-  /* border-bottom: 2px solid #1600ed; */
+  /* border-bottom: 2px solid var(--ink); */
 }
 
 h3 {
   font-size: 36px;
   font-weight:200;
   margin-left: 24px;
-  color: #1600ed;
+  color: var(--ink);
   /* margin-top: 24px; */
 }
 
@@ -212,10 +217,10 @@ h3 {
     /* margin-top: 48px; */
 }
 .browser_bar {
-  background-color: #fff;
-  border-left: 2px solid #1600ed;
-  border-right: 2px solid #1600ed;
-  border-top: 2px solid #1600ed;
+  background-color: var(--paper);
+  border-left: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
   /* -webkit-box-shadow: 7px 7px 0 #ccc; */
   width: 100%;
   height:32px;
@@ -227,8 +232,8 @@ h3 {
 .circle {
   width: 16px;
   height: 16px;
-  background-color: #ffd9d9;
-  border: 2px solid #1600ed;
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
   margin: 0 5px;
   border-radius: 50%;
 }
@@ -299,9 +304,9 @@ h3 {
 }
 
 .screenshot_web img {
-border-left: 2px solid #1600ed;
-border-right: 2px solid #1600ed;
-border-bottom: 2px solid #1600ed;
+border-left: 2px solid var(--ink);
+border-right: 2px solid var(--ink);
+border-bottom: 2px solid var(--ink);
 }
 
 .single {
@@ -333,13 +338,24 @@ border-bottom: 2px solid #1600ed;
 }
 
 .link a {
-  border-bottom: 2px solid #1600ed;
+  border-bottom: 2px solid var(--ink);
   text-decoration: none;
 }
 
- a:visited {
-text-decoration: none;
-color: #1600ed;
+a, a:visited {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* "about" and "texts" in the menu: reversed colours */
+.linklist h2.page {
+  background-color: var(--ink);
+  color: var(--paper);
+  border-bottom-color: var(--paper);
+}
+.linklist h2.page:hover {
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 
@@ -349,7 +365,7 @@ footer {
   padding: 24px;
   font-size: 16px;
   line-height: 1.8;
-  background-color: #ffd4d4;
+  border-top: 2px solid var(--ink);
 }
 
 /* ENDED */
@@ -358,8 +374,8 @@ footer {
 .about_slide {
   display: block;
   margin-top: 48px;
-  background-color: #1d1ded;
-  color: #ffbef1;
+  background-color: var(--ink);
+  color: var(--paper);
 
 }
 
@@ -371,8 +387,8 @@ padding: 96px 48px 48px 48px;
 }
 
 .about_text a {
-color: #ff98c3;
-border-bottom: 1px solid #ff98c3;
+color: var(--paper);
+border-bottom: 1px solid var(--paper);
 }
 
 .about_text span {
@@ -385,7 +401,7 @@ border-bottom: 1px solid #ff98c3;
   margin-top: 48px;
   font-size: 24px;
   /* height: calc(100vh - 96px); */
-  background-color: #ffc235;
+  background-color: var(--paper);
 }
 
 .linklist h2 {
@@ -471,22 +487,22 @@ padding-right:12px;
 }
 
 .article-title {
-  border-bottom: 1px solid #ef5555;
+  border-bottom: 1px solid var(--ink);
   margin-bottom: 96px;
 }
 
 .article h4 {
-  color: #ef5555;
+  color: var(--ink);
 }
 
 .article h2 {
-  color: #ef5555;
+  color: var(--ink);
   line-height: 1.1;
 }
 
 .article h3 {
   margin: 24px 0;
-  color: #ef5555;
+  color: var(--ink);
 }
 
 blockquote {
@@ -531,14 +547,13 @@ sup {
     position: fixed;
     bottom: 0;
     left: 0;
-    background-color: rgb(255 217 217 / 11%);
-    color: #ef5555;
-    box-shadow: -23px 25px 47px 30px rgb(255 208 0 / 16%);
+    background-color: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
 }
 
 a:visited {
   text-decoration: none;
-  color: unset;
 }
 
  header {
