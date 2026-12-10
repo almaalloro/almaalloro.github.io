@@ -538,6 +538,15 @@ sup {
 
 /* begin css for Media queries */
 
+/* Desktop text sizes (wider than 860px). Phone sizes are further down. */
+@media (min-width: 861px) {
+  body           { font-size: 18px; }
+  .linklist h2   { font-size: 28px; }
+  h2             { font-size: 34px; }
+  .project_text  { font-size: 20px; max-width: 1000px; }
+  .article h2    { font-size: 34px; }
+}
+
 @media (max-width: 1200px) {
   .single img {
     height: unset;
