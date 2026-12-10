@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup: centered photos</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../style.css?v=2">
+  <style>
+    /* ===== MOCKUP: one centered photo at a time, with borders =====
+       Overrides on top of the live style.css. Desktop only; phones unchanged. */
+    @media (min-width: 601px) {
+      .strip { gap: 0; scroll-padding-left: var(--side); }
+      /* each photo gets a "slide" as wide as the visible area */
+      .strip .slide {
+        flex: 0 0 calc(100% - var(--side));
+        height: 100%;
+        display: flex; align-items: center; justify-content: center;
+        padding: 32px;
+        scroll-snap-align: start;
+        container-type: size;
+      }
+      .strip .slide .art {
+        display: block;
+        width: auto; height: auto;
+        max-width: 100%; max-height: 100%;
+        border: 2px solid var(--ink);
+      }
+      .strip .slide .art.pixel { image-rendering: pixelated; height: 100%; aspect-ratio: 1; }
+      /* videos: as big as fits, keeping their shape */
+      .strip .slide .video.art { width: min(100cqw, calc(100cqh * var(--r))); height: auto; max-height: none; background: var(--ink); }
+      .strip .slide .video.art iframe { width: 100%; height: 100%; border: 0; display: block; }
+    }
+    @media (max-width: 600px) {
+      .strip .slide { display: block; }
+      .strip .slide .art { display: block; width: 100%; height: auto; border: 0; border-top: 2px solid var(--ink); }
+    }
+    .mockup-tag {
+      position: fixed; right: 16px; bottom: 16px; z-index: 1000;
+      background: var(--paper); border: 2px solid var(--ink); padding: 6px 10px;
+      font: 400 12px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="home">
+
+<header>
+  <div>
+    <h1><a href="#">Alma Alloro</a></h1>
+  </div>
+</header>
+
+<!--
+  HOW TO ADD A PROJECT
+  Copy one <section class="project"> ... </section> block and change:
+  - id, title, meta (medium | year)
+  - the text inside <div class="project-text">
+  - the photos/videos inside <div class="strip"> (one per line, in order)
+  Video: <div class="media video" style="aspect-ratio: 16/9"><iframe ...></iframe></div>
+-->
+
+<main class="projects">
+
+  <section class="project" id="textile-market">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>Textile Market</h2>
+      <span class="meta">Textile | 2022</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Textile | 2022</span>
+            <p>Textile Market is an experiment featuring a selection of my textile patchwork works, created using repurposed and discarded materials, in accordance with the principles of zero-waste, in a new performative yet utilitarian format. The centerpiece of the exhibition was a large-scale patchwork quilt with interwoven patterns that invite the viewer to find &ldquo;sub-compositions&rdquo; within the work and to purchase unspecified fragments of it that are not predetermined.</p>
+          </div>
+          <img class="media" src="../textile5.jpg" width="3000" height="2000" alt="Textile Market" loading="lazy">
+          <img class="media" src="../textile6.jpg" width="2000" height="1333" alt="Textile Market" loading="lazy">
+          <img class="media" src="../textile3.jpg" width="2000" height="1333" alt="Textile Market" loading="lazy">
+          <img class="media" src="../textile2.jpg" width="2000" height="3000" alt="Textile Market" loading="lazy">
+          <img class="media" src="../textile1.jpg" width="2000" height="1333" alt="Textile Market" loading="lazy">
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="project" id="dontlookback">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>Dont Look Back</h2>
+      <span class="meta">Interactive art | 2021</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Interactive art | 2021</span>
+            <p>Don&apos;t Look Back is an artist-made platform allowing participants to create spontaneous abstract animation. It is both a set of digital tools and a paradigm. In a world of endless information in which a few giant corporations dominate digital content creation, we envisioned a set of refined and restricted tools that form a universal language of shape, colors, and movement.</p>
+            <p><a href="https://dontlookback.run">Visit dontlookback.run &rarr;</a></p>
+          </div>
+          <img class="media pixel" src="../3.gif" width="300" height="300" alt="Dont Look Back animation" loading="lazy">
+          <img class="media pixel" src="../6.gif" width="300" height="300" alt="Dont Look Back animation" loading="lazy">
+          <img class="media pixel" src="../4.gif" width="300" height="300" alt="Dont Look Back animation" loading="lazy">
+          <img class="media" src="../dontlookback.png" width="3250" height="2068" alt="A screenshot of Dont Look Back's interface" loading="lazy">
+          <div class="media video" style="aspect-ratio: 16/9"><iframe title="Dont Look Back" src="https://player.vimeo.com/video/682206965?h=8fabf08ffe" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="project" id="masks">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>The Day the City Wall Unraveled</h2>
+      <span class="meta">Textile / Video | 2021</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Textile / Video | 2021</span>
+            <p><em>The Day The City Wall Unraveled</em> is a fabric of 55 hand-sewn face masks, created and distributed by myself to friends, during the first lockdown. As I created the masks I began to scan them into digital format. The result is an animation work with an accompanying soundtrack created entirely from sound samples of my sewing machine at work. The dual existence of work, in the physical and digital space, is tangent to the dual role of the mask itself: personal protection against an epidemic and a symbolic gesture of solidarity. It is a tribute to the present future, to the day when the masks will no longer be useful, but instead of throwing them away, we will use them in new ways.</p>
+            <p>Commissioned by <a href="https://azrieligallery.hac.ac.il/">Azrieli Gallery</a>, June 2021.</p>
+          </div>
+          <img class="media" src="../mask6.jpg" width="1000" height="1500" alt="The Day the City Wall Unraveled" loading="lazy">
+          <img class="media" src="../mask4.jpg" width="1000" height="1500" alt="The Day the City Wall Unraveled" loading="lazy">
+          <img class="media" src="../mask5.jpg" width="1333" height="2000" alt="The Day the City Wall Unraveled" loading="lazy">
+          <div class="media video" style="aspect-ratio: 16/9"><iframe title="The Day the City Wall Unraveled" src="https://www.youtube.com/embed/zfiMNDhm6NY" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+          <img class="media" src="../mask3.jpg" width="2000" height="1333" alt="The Day the City Wall Unraveled" loading="lazy">
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="project" id="10.03">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>10.03.space</h2>
+      <span class="meta">Website / Interactive | 2021</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Website / Interactive | 2021</span>
+            <p>10-03.space is a multimedia platform created by Alma Alloro which traces the path of society during a year of pandemic, capturing the thoughts, ideas, memories, fears, and hopes which arose and developed during this time, acting as a memento of shared crises. At its center is a work of animation produced using scans of hundreds of hand-sewn face masks created and distributed by the artist during the first lockdown. Taking the form of an online fanzine 10-03.space is accessible to anyone with an internet connection. It aims to explore new means through which we can experience and present art in accessible and meaningful formats at a time such as this when the possibilities for leaving your home are limited or non-existent. The contents of the fanzine will be organic and updated over time by the artist in response to the constantly changing sets of challenges that we face in everyday life given the current situation.</p>
+            <p>Commissioned by <a href="https://www.blackmountaincollege.org/alma-alloro/">Black Mountain College Museum + Arts Center</a>, March 2021.</p>
+            <p><a href="https://10-03.space/">Visit 10-03.space &rarr;</a></p>
+          </div>
+          <img class="media" src="../maskbw7.gif" width="500" height="281" alt="10.03.space animation" loading="lazy">
+          <img class="media" src="../1003.png" width="2000" height="1269" alt="Screenshot from the 10-03.space website" loading="lazy">
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="project" id="textilefactory">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>Trouble at the Textile Factory</h2>
+      <span class="meta">Textile / Video | 2018</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Textile / Video | 2018</span>
+            <p>I staged a theatrical scene depicting the story of a textile factory that has transformed into an anthropomorphic being. Consisting of a large-scale patchwork quilt and a video-object the work draws inspiration from revolutionary art of the early 20th century as well as from the textures and patterns of contemporary urban landscapes and serves as an allegory for the social, economical and cultural status of labour in the process of creating a work of art.</p>
+          </div>
+          <img class="media" src="../textilefactory1.jpeg" width="2000" height="1333" alt="Trouble at the Textile Factory" loading="lazy">
+          <img class="media" src="../textilefactory2.jpeg" width="2000" height="1333" alt="Trouble at the Textile Factory" loading="lazy">
+          <div class="media video" style="aspect-ratio: 16/9"><iframe title="Trouble at the Textile Factory" src="https://player.vimeo.com/video/393334210?h=b650e1df83&loop=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+          <img class="media" src="../textilefactory4.jpeg" width="1250" height="833" alt="Trouble at the Textile Factory" loading="lazy">
+          <img class="media" src="../textilefactory6.jpeg" width="1111" height="1667" alt="Trouble at the Textile Factory" loading="lazy">
+          <img class="media" src="../textilefactory7.jpeg" width="1250" height="833" alt="Trouble at the Textile Factory" loading="lazy">
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="project" id="bigscreen">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>Big Screen</h2>
+      <span class="meta">Textile / Video | 2017</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Textile / Video | 2017</span>
+            <p>A body of work consists of a series of large-scale patchwork quilts, carefully crafted to generate animated abstract films. &lsquo;Big Screen&rsquo; moves between the traditional craft of quilting typically associated with feminine labor, and the world of animation and motion graphics. I recast the attempts made by early modernist artists to create a formal visual language for experimental film aesthetics.</p>
+          </div>
+          <img class="media" src="../bigscreen_hero.jpg" width="2800" height="1867" alt="Big Screen" loading="lazy">
+          <div class="media video" style="aspect-ratio: 16/9"><iframe title="Big Screen" src="https://player.vimeo.com/video/232263296?h=efc2478cb4&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+          <div class="media video" style="aspect-ratio: 4/3"><iframe title="Big Screen" src="https://player.vimeo.com/video/232265073?h=0028c2dfe7&loop=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+          <img class="media" src="../bigscreen1.jpg" width="1800" height="2699" alt="Big Screen" loading="lazy">
+          <img class="media" src="../bigscreen2.jpg" width="3000" height="4500" alt="Big Screen" loading="lazy">
+          <img class="media" src="../bigscreen3.jpg" width="3132" height="4698" alt="Big Screen" loading="lazy">
+          <img class="media" src="../bigscreen4.jpg" width="1417" height="2126" alt="Big Screen" loading="lazy">
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="project" id="remixing">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>Remixing Big Screen</h2>
+      <span class="meta">Textile / Video | 2018</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Textile / Video | 2018</span>
+            <p>Remixing Big Screen reinterprets a selection of patches that were excluded from <a href="#bigscreen">Big Screen</a>. The act of using leftover material to create a new work is inspired by the parallels between digital remix culture and the craft of quilting, both of which traditionally involve collaborative practices as well as found materials.</p>
+          </div>
+          <img class="media" src="../remixing_hero.jpg" width="2400" height="1600" alt="Remixing Big Screen" loading="lazy">
+          <img class="media" src="../remixing1.jpg" width="2400" height="1600" alt="Remixing Big Screen" loading="lazy">
+          <div class="media video" style="aspect-ratio: 16/9"><iframe title="Remixing Big Screen" src="https://player.vimeo.com/video/394768631?h=8292a0d26e&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="project" id="10seconds">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>10 Seconds</h2>
+      <span class="meta">Drawing / Video | 2014</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Drawing / Video | 2014</span>
+          </div>
+          <img class="media" src="../10second_hero.jpeg" width="1340" height="922" alt="10 Seconds" loading="lazy">
+          <div class="media video" style="aspect-ratio: 1/1"><iframe title="10 Seconds" src="https://player.vimeo.com/video/185198266?h=5003a5517a&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+          <img class="media" src="../10second1.jpg" width="1025" height="684" alt="10 Seconds" loading="lazy">
+          <img class="media" src="../10second2.jpg" width="1440" height="960" alt="10 Seconds" loading="lazy">
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
+
+  <a class="row page" href="../about.html"><h2>About</h2></a>
+  <a class="row page" href="../text.html"><h2>Texts</h2></a>
+
+</main>
+
+<footer>
+  <p><a href="../about.html">About</a></p>
+  <p><a href="../text.html">Texts</a></p>
+  <p><a href="https://www.instagram.com/almaalloro/">Instagram</a></p>
+  <p><a href="https://soundcloud.com/bikecore">SoundCloud</a></p>
+  <p><a href="https://www.facebook.com/bikecoremusic">Facebook</a></p>
+  <p><a href="../imprint.html">Imprint</a></p>
+</footer>
+
+<div class="mockup-tag">Mockup · centered photos with border</div>
+<script>
+  // MOCKUP: wrap every photo/video in a slide so it sits centered in the view
+  document.querySelectorAll('.strip > .media').forEach(function (m) {
+    var slide = document.createElement('div');
+    slide.className = 'media slide';
+    m.classList.remove('media');
+    if (m.classList.contains('video')) {
+      var ar = (m.style.aspectRatio || '16 / 9').split('/').map(parseFloat);
+      m.style.setProperty('--r', ar[0] / (ar[1] || 1));
+    }
+    m.classList.add('art');
+    m.parentNode.insertBefore(slide, m);
+    slide.appendChild(m);
+  });
+</script>
+<script src="../projects.js?v=2"></script>
+</body>
+</html>
