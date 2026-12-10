@@ -732,6 +732,7 @@ width: unset;
   --panel: calc(100dvh - var(--header) - var(--row));
 }
 
+.home header { z-index: 10; }   /* stays above the project rows */
 .projects { margin-top: var(--header); }
 .home .project { padding: 0; border: 0; }
 
@@ -836,16 +837,35 @@ width: unset;
 .stage .next { right: 16px; }
 .stage.at-start .prev, .stage.at-end .next { opacity: 0; pointer-events: none; }
 
-/* --- phones: header scrolls away, text becomes the first panel --- */
-@media (max-width: 860px) {
+/* --- tablets and narrow desktop windows: same layout, slimmer text column --- */
+@media (min-width: 601px) and (max-width: 860px) {
+  .home { --side: 280px; }
+  .home header { position: fixed; }
+}
+
+/* --- phones only (600px and narrower): text first, then photos stacked --- */
+@media (max-width: 600px) {
   .home { --header: 0px; --row: 44px; --side: 0px; }
   .home header { position: static; }
   .home .row { padding: 0 12px; gap: 12px; }
   .home .row h2 { font-size: 24px; }
-  .home .row .meta { display: none; }
-  .project-text {
-    position: static; width: 85vw; padding: 20px 16px;
-    scroll-snap-align: start; font-size: 16px;
-  }
+  .home .row .meta,
+  .project.open > .row .count { display: none; }
+
+  .stage { height: auto; }
   .stage .arrow { display: none; }
+
+  /* no sideways scrolling: everything stacks and you scroll down */
+  .strip { display: block; height: auto; overflow: visible; scroll-snap-type: none; }
+  .strip > * { height: auto; }
+  .project-text {
+    position: static; width: auto;
+    padding: 16px 12px 20px; font-size: 16px;
+    border-right: 0;
+  }
+  .strip .media {
+    display: block; width: 100%; height: auto;
+    border-right: 0; border-top: 2px solid var(--ink);
+  }
+  .strip img.media { object-fit: contain; }
 }
