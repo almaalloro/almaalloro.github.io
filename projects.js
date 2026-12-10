@@ -6,37 +6,47 @@ document.querySelectorAll('.project').forEach(function (project) {
   var count = project.querySelector('.count');
   var media = Array.from(strip.querySelectorAll('.media'));
 
+  // position of a photo inside the strip
+  function pos(m) { return m.offsetLeft - strip.offsetLeft; }
+
   function update() {
     var x = strip.scrollLeft;
     stage.classList.toggle('at-start', x < 4);
     stage.classList.toggle('at-end', x + strip.clientWidth > strip.scrollWidth - 4);
-    var side = parseFloat(getComputedStyle(strip).scrollPaddingLeft) || 0;
     // the photo whose left edge is closest to the start of the strip; last one at the end
     var i = 0, best = Infinity;
     media.forEach(function (m, k) {
-      var d = Math.abs(m.offsetLeft - (x + side));
+      var d = Math.abs(pos(m) - x);
       if (d < best) { best = d; i = k; }
     });
     if (stage.classList.contains('at-end')) i = media.length - 1;
     count.textContent = (i + 1) + ' / ' + media.length;
+    // phones: the strip is as tall as the photo you're looking at
+    var phone = getComputedStyle(stage).display === 'block';
+    strip.style.height = phone && media[i].offsetHeight ? media[i].offsetHeight + 'px' : '';
   }
 
   function step(dir) {
-    var side = getComputedStyle(strip).scrollPaddingLeft;
-    side = parseFloat(side) || 0;
-    var x = strip.scrollLeft + side;
+    var x = strip.scrollLeft;
     var target = dir > 0
-      ? media.find(function (m) { return m.offsetLeft > x + 4; })
-      : media.slice().reverse().find(function (m) { return m.offsetLeft < x - 4; });
-    strip.scrollTo({ left: target ? target.offsetLeft - side : (dir > 0 ? strip.scrollWidth : 0), behavior: 'smooth' });
+      ? media.find(function (m) { return pos(m) > x + 4; })
+      : media.slice().reverse().find(function (m) { return pos(m) < x - 4; });
+    strip.scrollTo({ left: target ? pos(target) : (dir > 0 ? strip.scrollWidth : 0), behavior: 'smooth' });
   }
 
-  row.addEventListener('click', function () {
+  function close(p) {
+    p.classList.remove('open', 'info');
+    p.querySelector('.row').setAttribute('aria-expanded', 'false');
+  }
+
+  row.addEventListener('click', function (e) {
+    // (i) button on phones: show / hide the text
+    if (e.target.closest('.info-btn')) {
+      project.classList.toggle('info');
+      return;
+    }
     var opening = !project.classList.contains('open');
-    document.querySelectorAll('.project.open').forEach(function (p) {
-      p.classList.remove('open');
-      p.querySelector('.row').setAttribute('aria-expanded', 'false');
-    });
+    document.querySelectorAll('.project.open').forEach(close);
     if (opening) {
       project.classList.add('open');
       row.setAttribute('aria-expanded', 'true');
@@ -54,6 +64,9 @@ document.querySelectorAll('.project').forEach(function (project) {
     }
   });
 
+  project.querySelector('.info-btn').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); project.classList.toggle('info'); }
+  });
   project.querySelector('.prev').addEventListener('click', function () { step(-1); });
   project.querySelector('.next').addEventListener('click', function () { step(1); });
   strip.addEventListener('scroll', update, { passive: true });
