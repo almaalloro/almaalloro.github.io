@@ -783,14 +783,14 @@ width: unset;
 }
 .project.open .drawer { grid-template-rows: 1fr; border-bottom: 2px solid var(--ink); }
 .drawer-inner { overflow: hidden; min-height: 0; }
-.stage { position: relative; height: var(--panel); display: flex; }
+.stage { position: relative; height: var(--panel); }
 
 /* --- sideways strip --- */
 .strip {
-  flex: 1; min-width: 0;
   display: flex; height: 100%;
   overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--side);
   scrollbar-width: thin; scrollbar-color: var(--ink) transparent;
   overscroll-behavior-x: contain;
 }
@@ -807,8 +807,8 @@ width: unset;
 
 /* --- text column: stays on the left while photos scroll past --- */
 .project-text {
-  flex: 0 0 var(--side);
-  height: 100%;
+  position: sticky; left: 0; z-index: 2;
+  width: var(--side);
   padding: 28px 24px;
   overflow-y: auto;
   background: var(--paper);
@@ -836,39 +836,16 @@ width: unset;
 .stage .next { right: 16px; }
 .stage.at-start .prev, .stage.at-end .next { opacity: 0; pointer-events: none; }
 
-/* (i) button: phones only */
-.home .row .info-btn {
-  display: none;
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 1.5px solid currentColor;
-  font-family: var(--mono); font-size: 14px; line-height: 23px; text-align: center;
-  cursor: pointer;
-}
-.project.info > .row .info-btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-
-/* --- phones: photos full width, text behind the (i) button --- */
+/* --- phones: header scrolls away, text becomes the first panel --- */
 @media (max-width: 860px) {
   .home { --header: 0px; --row: 44px; --side: 0px; }
   .home header { position: static; }
   .home .row { padding: 0 12px; gap: 12px; }
   .home .row h2 { font-size: 24px; }
   .home .row .meta { display: none; }
-  .project.open > .row .info-btn { display: block; }
-
-  .stage { display: block; height: auto; }
-
-  /* text opens between the title and the photos */
   .project-text {
-    display: none; height: auto;
-    padding: 16px 12px 20px; font-size: 16px;
-    border-right: 0; border-bottom: 2px solid var(--ink);
+    position: static; width: 85vw; padding: 20px 16px;
+    scroll-snap-align: start; font-size: 16px;
   }
-  .project.info .project-text { display: block; }
-
-  /* each photo or video fills the screen width; swipe sideways */
-  .strip { height: auto; align-items: flex-start; transition: height .3s ease; }
-  .strip > * { height: auto; }
-  .strip .media { width: 100vw; height: auto; border-right: 0; }
-  .strip img.media { object-fit: contain; }
   .stage .arrow { display: none; }
 }
