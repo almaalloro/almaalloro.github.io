@@ -1,4 +1,19 @@
 // Homepage: open a project under its title, scroll its photos sideways.
+
+// Put every photo/video in its own "slide", so on desktop it sits centered
+// in the view with a border, one at a time. (index.html stays simple.)
+document.querySelectorAll('.strip > .media').forEach(function (m) {
+  var slide = document.createElement('div');
+  slide.className = 'media slide';
+  m.classList.remove('media');
+  m.classList.add('art');
+  if (m.classList.contains('video')) {
+    var ar = (m.style.aspectRatio || '16 / 9').split('/').map(parseFloat);
+    m.style.setProperty('--r', ar[0] / (ar[1] || 1));
+  }
+  m.parentNode.insertBefore(slide, m);
+  slide.appendChild(m);
+});
 document.querySelectorAll('.project').forEach(function (project) {
   var row = project.querySelector('.row');
   var stage = project.querySelector('.stage');
@@ -43,7 +58,7 @@ document.querySelectorAll('.project').forEach(function (project) {
       strip.scrollLeft = 0;
       history.replaceState(null, '', '#' + project.id);
       // load this project's photos now (they are lazy until opened)
-      media.forEach(function (m) { if (m.tagName === 'IMG') m.loading = 'eager'; });
+      strip.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
       // once the drawer has slid open, line the title up under the header
       setTimeout(function () {
         row.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -57,7 +72,7 @@ document.querySelectorAll('.project').forEach(function (project) {
   project.querySelector('.prev').addEventListener('click', function () { step(-1); });
   project.querySelector('.next').addEventListener('click', function () { step(1); });
   strip.addEventListener('scroll', update, { passive: true });
-  media.forEach(function (m) { if (m.tagName === 'IMG') m.addEventListener('load', update); });
+  strip.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', update); });
   window.addEventListener('resize', update);
   project._step = step;
   update();
