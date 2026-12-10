@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup: slide-down projects</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Mockup only: not part of the live site. */
+  :root {
+    --paper: #f7f1dc;
+    --ink: #1b2a78;
+    --sans: 'Inter Tight', "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --header: 48px;
+    --row: 50px;                    /* height of one project title row */
+    --panel: calc(100dvh - var(--header) - var(--row));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font: 400 18px/1.5 var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    height: var(--header); padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--paper); border-bottom: 2px solid var(--ink);
+    font-weight: 600; font-size: 20px; letter-spacing: -0.01em;
+  }
+  header nav { font: 400 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; display: flex; gap: 20px; }
+
+  /* ---------- project rows ---------- */
+  .project { border-bottom: 2px solid var(--ink); }
+  .row {
+    height: var(--row); padding: 0 24px; width: 100%;
+    display: flex; align-items: center; gap: 24px;
+    background: none; border: 0; color: inherit; cursor: pointer; text-align: left;
+    scroll-margin-top: var(--header);
+    position: sticky; top: var(--header); z-index: 5; background: var(--paper);
+  }
+  .row h2 { font: 500 36px/1 var(--sans); letter-spacing: -0.02em; text-transform: uppercase; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta, .row .count, .row .info-btn { font: 400 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+  .row .count, .row .info-btn { display: none; }
+  .row:hover h2 { font-style: oblique; }
+  .project.open .row { background: var(--ink); color: var(--paper); }
+  .project.open .row:hover h2 { font-style: normal; }
+  .project.open .row .count { display: block; }
+  .row .sign { font: 400 22px var(--mono); width: 18px; text-align: center; }
+  .project.open .row .sign { transform: rotate(45deg); }
+  .row .sign { transition: transform .4s; }
+
+  /* slide-down: animates from 0 to full panel height */
+  .drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.6,0,.2,1); }
+  .project.open .drawer { grid-template-rows: 1fr; border-top: 2px solid var(--ink); }
+  .drawer > .inner { overflow: hidden; min-height: 0; }
+  .stage { height: var(--panel); display: flex; position: relative; }
+
+  /* ---------- sideways photo strip ---------- */
+  .strip {
+    flex: 1; min-width: 0; height: 100%;
+    display: flex; gap: 0; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--ink) transparent;
+  }
+  .strip > * { flex: 0 0 auto; height: 100%; scroll-snap-align: start; border-right: 2px solid var(--ink); }
+  .strip img { width: auto; height: 100%; object-fit: cover; }
+  .strip img.pixel { image-rendering: pixelated; aspect-ratio: 1; }
+
+  .arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+    font: 400 20px var(--mono); cursor: pointer;
+  }
+  .arrow:hover { background: var(--ink); color: var(--paper); }
+  .arrow.prev { left: 16px; } .arrow.next { right: 16px; }
+  body.mode-c .arrow.prev { left: 376px; }
+  .stage.at-start .arrow.prev, .stage.at-end .arrow.next { opacity: 0; pointer-events: none; }
+  .arrow { transition: opacity .2s; }
+
+  /* ---------- project text: three placements ---------- */
+  .text { font-size: 18px; line-height: 1.5; }
+  .text .label { font: 400 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 16px; display: block; }
+  .text p + p { margin-top: 1em; }
+  .text a { border-bottom: 1px solid; }
+
+  /* A: text is the first "slide" of the strip */
+  .text-card { width: min(460px, 85vw); padding: 32px 28px; overflow-y: auto; display: none; }
+  body.mode-a .text-card { display: block; }
+
+  /* B: info button in the title row, text slides over the photos */
+  .text-overlay {
+    position: absolute; inset: 0 auto 0 0; z-index: 4; width: min(460px, 90vw);
+    padding: 32px 28px; overflow-y: auto; background: var(--paper);
+    border-right: 2px solid var(--ink);
+    transform: translateX(-102%); transition: transform .45s cubic-bezier(.6,0,.2,1);
+    display: none;
+  }
+  body.mode-b .text-overlay { display: block; }
+  body.mode-b .project.open .row .info-btn { display: block; }
+  .project.info .text-overlay { transform: none; }
+  .info-btn { border: 1.5px solid currentColor; border-radius: 99px; padding: 2px 10px; }
+
+  /* C: fixed column on the left, photos scroll beside it */
+  .text-side { width: 360px; flex: 0 0 360px; padding: 28px 24px; overflow-y: auto; border-right: 2px solid var(--ink); display: none; }
+  body.mode-c .text-side { display: block; }
+
+  /* ---------- mockup switcher ---------- */
+  .switch {
+    position: fixed; right: 16px; bottom: 16px; z-index: 20;
+    background: var(--paper); border: 2px solid var(--ink); padding: 10px 12px;
+    font: 400 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; max-width: 330px;
+  }
+  .switch .opts { display: flex; gap: 6px; margin-top: 8px; }
+  .switch button {
+    flex: 1; font: inherit; color: var(--ink); background: none; border: 1.5px solid var(--ink);
+    padding: 6px 4px; cursor: pointer; text-transform: uppercase;
+  }
+  .switch button.on { background: var(--ink); color: var(--paper); }
+  .switch .desc { margin-top: 8px; text-transform: none; letter-spacing: 0; font-size: 12px; line-height: 1.45; }
+
+  footer { padding: 24px; font-size: 15px; line-height: 1.8; }
+
+  @media (max-width: 860px) {
+    :root { --row: 44px; }
+    .row { padding: 0 12px; gap: 12px; }
+    .row h2 { font-size: 24px; }
+    .row .meta { display: none; }
+    .text-side { display: none !important; }
+    body.mode-c .text-card { display: block; }  /* on phones C falls back to A */
+    .arrow { display: none; }
+    .switch { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  }
+</style>
+</head>
+<body class="mode-a">
+
+<header>
+  <a href="#">Alma Alloro</a>
+  <nav><a href="#">About</a><a href="#">Texts</a></nav>
+</header>
+
+<main id="projects"></main>
+
+<footer>Instagram · SoundCloud · Imprint</footer>
+
+<div class="switch" aria-label="Mockup controls">
+  Mockup · where does the text go?
+  <div class="opts">
+    <button data-mode="a" class="on">A · First slide</button>
+    <button data-mode="b">B · Info button</button>
+    <button data-mode="c">C · Side column</button>
+  </div>
+  <div class="desc"></div>
+</div>
+
+<script>
+  // Mockup content: real titles, text and photos from the site
+  const projects = [
+    { id: "textile-market", title: "Textile Market", meta: "Textile | 2022",
+      text: ["Textile Market is an experiment featuring a selection of my textile patchwork works, created using repurposed and discarded materials, in accordance with the principles of zero-waste, in a new performative yet utilitarian format. The centerpiece of the exhibition was a large-scale patchwork quilt with interwoven patterns that invite the viewer to find “sub-compositions” within the work and to purchase unspecified fragments of it that are not predetermined."],
+      images: ["textile5.jpg", "textile6.jpg", "textile3.jpg", "textile2.jpg", "textile1.jpg"] },
+    { id: "dontlookback", title: "Dont Look Back", meta: "Interactive art | 2021",
+      text: ["Don't Look Back is an artist-made platform allowing participants to create spontaneous abstract animation. It is both a set of digital tools and a paradigm. In a world of endless information in which a few giant corporations dominate digital content creation, we envisioned a set of refined and restricted tools that form a universal language of shape, colors, and movement."],
+      images: ["3.gif|pixel", "6.gif|pixel", "4.gif|pixel", "dontlookback.png"] },
+    { id: "masks", title: "The Day the City Wall Unraveled", meta: "Textile / Video | 2021",
+      text: ["The Day The City Wall Unraveled is a fabric of 55 hand-sewn face masks, created and distributed by myself to friends, during the first lockdown. As I created the masks I began to scan them into digital format. The result is an animation work with an accompanying soundtrack created entirely from sound samples of my sewing machine at work.", "Commissioned by <a href='https://azrieligallery.hac.ac.il/'>Azrieli Gallery</a>, June 2021."],
+      images: ["mask6.jpg", "mask4.jpg", "mask5.jpg", "mask3.jpg"] },
+    { id: "1003", title: "10.03.space", meta: "Website / Interactive | 2021",
+      text: ["10-03.space is a multimedia platform which traces the path of society during a year of pandemic, capturing the thoughts, ideas, memories, fears, and hopes which arose and developed during this time, acting as a memento of shared crises.", "Commissioned by <a href='https://www.blackmountaincollege.org/alma-alloro/'>Black Mountain College Museum + Arts Center</a>, March 2021."],
+      images: ["maskbw7.gif", "1003.png"] },
+    { id: "textilefactory", title: "Trouble at the Textile Factory", meta: "Textile / Video | 2018",
+      text: ["I staged a theatrical scene depicting the story of a textile factory that has transformed into an anthropomorphic being. Consisting of a large-scale patchwork quilt and a video-object the work draws inspiration from revolutionary art of the early 20th century as well as from the textures and patterns of contemporary urban landscapes and serves as an allegory for the social, economical and cultural status of labour in the process of creating a work of art."],
+      images: ["textilefactory1.jpeg", "textilefactory2.jpeg", "textilefactory4.jpeg", "textilefactory6.jpeg", "textilefactory7.jpeg"] },
+    { id: "bigscreen", title: "Big Screen", meta: "Textile / Video | 2017",
+      text: ["A body of work consists of a series of large-scale patchwork quilts, carefully crafted to generate animated abstract films. ‘Big Screen’ moves between the traditional craft of quilting typically associated with feminine labor, and the world of animation and motion graphics."],
+      images: ["bigscreen_hero.jpg", "bigscreen1.jpg", "bigscreen2.jpg", "bigscreen3.jpg", "bigscreen4.jpg"] },
+    { id: "remixing", title: "Remixing Big Screen", meta: "Textile / Video | 2018",
+      text: ["Remixing Big Screen reinterprets a selection of patches that were excluded from Big Screen. The act of using leftover material to create a new work is inspired by the parallels between digital remix culture and the craft of quilting."],
+      images: ["remixing_hero.jpg", "remixing1.jpg"] },
+    { id: "10seconds", title: "10 Seconds", meta: "Drawing / Video | 2014",
+      text: ["(No text on the current site for this project.)"],
+      images: ["10second_hero.jpeg", "10second1.jpg", "10second2.jpg"] },
+  ];
+
+  const textHTML = p => `<span class="label">${p.meta}</span>` + p.text.map(t => `<p>${t}</p>`).join("");
+
+  document.getElementById("projects").innerHTML = projects.map(p => `
+    <section class="project" id="${p.id}">
+      <button class="row" aria-expanded="false">
+        <span class="sign">+</span>
+        <h2>${p.title}</h2>
+        <span class="meta">${p.meta}</span>
+        <span class="info-btn" role="button">Info</span>
+        <span class="count">1 / ${p.images.length}</span>
+      </button>
+      <div class="drawer"><div class="inner">
+        <div class="stage">
+          <div class="text-side text">${textHTML(p)}</div>
+          <div class="text-overlay text">${textHTML(p)}</div>
+          <button class="arrow prev" aria-label="Previous">&larr;</button>
+          <div class="strip">
+            <div class="text-card text">${textHTML(p)}</div>
+            ${p.images.map(src => { const [f, c] = src.split("|"); return `<img src="../${f}" alt="" loading="lazy" class="${c || ""}">`; }).join("")}
+          </div>
+          <button class="arrow next" aria-label="Next">&rarr;</button>
+        </div>
+      </div></div>
+    </section>`).join("");
+
+  // open / close: only one project open at a time, title stays put
+  document.querySelectorAll(".project").forEach(sec => {
+    const row = sec.querySelector(".row"), strip = sec.querySelector(".strip"), count = sec.querySelector(".count");
+    row.addEventListener("click", e => {
+      if (e.target.closest(".info-btn")) { sec.classList.toggle("info"); return; }
+      const opening = !sec.classList.contains("open");
+      document.querySelectorAll(".project.open").forEach(o => { o.classList.remove("open", "info"); o.querySelector(".row").setAttribute("aria-expanded", "false"); });
+      if (opening) {
+        sec.classList.add("open"); row.setAttribute("aria-expanded", "true");
+        strip.scrollLeft = 0;
+        setTimeout(() => sec.dispatchEvent(new Event("edges")), 700);
+        setTimeout(() => row.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+      }
+    });
+    const step = dir => {
+      const items = [...strip.children].filter(el => el.offsetParent !== null);
+      const x = strip.scrollLeft;
+      const target = dir > 0 ? items.find(el => el.offsetLeft > x + 4) : [...items].reverse().find(el => el.offsetLeft < x - 4);
+      strip.scrollTo({ left: target ? target.offsetLeft : (dir > 0 ? strip.scrollWidth : 0), behavior: "smooth" });
+    };
+    sec.querySelector(".prev").onclick = () => step(-1);
+    sec.querySelector(".next").onclick = () => step(1);
+    const edges = () => {
+      const st = sec.querySelector(".stage");
+      st.classList.toggle("at-start", strip.scrollLeft < 4);
+      st.classList.toggle("at-end", strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 4);
+    };
+    edges(); window.addEventListener("resize", edges); sec.addEventListener("edges", edges);
+    strip.addEventListener("scroll", edges, { passive: true });
+    strip.addEventListener("scroll", () => {
+      const imgs = [...strip.querySelectorAll("img")];
+      const i = imgs.findIndex(im => im.offsetLeft + im.offsetWidth / 2 > strip.scrollLeft);
+      count.textContent = `${Math.max(1, i + 1)} / ${imgs.length}`;
+    }, { passive: true });
+  });
+
+  // mockup switcher
+  const desc = {
+    a: "The text is the first panel of the strip, so you read it and then scroll on into the photos. On phones it works the same way.",
+    b: "Photos first. An INFO button in the title bar slides the text in over the photos. This is the cleanest look, but the text is one click away.",
+    c: "The text stays in a column on the left while the photos scroll beside it. It reads well on big screens; on phones it falls back to A.",
+  };
+  const sw = document.querySelector(".switch");
+  const setMode = m => {
+    document.body.className = "mode-" + m;
+    sw.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+    sw.querySelector(".desc").textContent = desc[m];
+    document.querySelectorAll(".project.info").forEach(p => p.classList.remove("info"));
+    document.querySelectorAll(".strip").forEach(s => s.scrollLeft = 0);
+  };
+  sw.querySelectorAll("button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  setMode("a");
+
+  // open the first project so the idea is visible right away
+  document.querySelector(".project .row").click();
+</script>
+</body>
+</html>
