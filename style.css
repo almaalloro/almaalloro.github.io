@@ -732,7 +732,7 @@ width: unset;
   --panel: calc(100dvh - var(--header) - var(--row));
 }
 
-.home header { z-index: 10; }   /* stays above the project rows */
+header { z-index: 999; }   /* the header always stays above everything */
 .projects { margin-top: var(--header); }
 .home .project { padding: 0; border: 0; }
 
