@@ -17,3 +17,6 @@ portfolio.js
 
 # Local tool settings
 .claude/
+
+# Photos being prepared (not published)
+_incoming/
