@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phone options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root { --paper: #f7f1dc; --ink: #1b2a78; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e2c8; color: var(--ink); font: 400 16px/1.45 'Inter Tight', sans-serif; padding: 28px; }
+  h1 { font-weight: 600; font-size: 26px; letter-spacing: -0.02em; }
+  .intro { margin: 6px 0 28px; max-width: 760px; }
+  .phones { display: flex; gap: 40px; flex-wrap: wrap; }
+  .opt { width: 375px; }
+  .opt h2 { font: 500 15px 'IBM Plex Mono', monospace; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+  .opt p { font-size: 14px; min-height: 84px; margin-bottom: 12px; }
+  .frame { width: 375px; height: 740px; border: 2px solid var(--ink); border-radius: 28px; overflow: hidden; background: var(--paper); }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+</style>
+</head>
+<body>
+  <h1>Phone layout: 3 options</h1>
+  <p class="intro">These only change phones. Desktop keeps the side-column layout as it is now. Each phone below works: tap the titles, swipe the photos, and try the buttons.</p>
+  <div class="phones">
+    <div class="opt">
+      <h2>A · Swipe + (i)</h2>
+      <p>Photos at full screen width, swiped sideways. The strip's height follows each photo. The text is hidden behind the (i) button in the title bar.</p>
+      <div class="frame"><iframe src="mobile-demo.html?opt=a" title="Option A"></iframe></div>
+    </div>
+    <div class="opt">
+      <h2>B · Scroll down</h2>
+      <p>No sideways swiping: the text comes first, then every photo stacked full width as you scroll down. This is the most natural on a phone and shows everything.</p>
+      <div class="frame"><iframe src="mobile-demo.html?opt=b" title="Option B"></iframe></div>
+    </div>
+    <div class="opt">
+      <h2>C · Framed carousel</h2>
+      <p>Every photo is cropped to the same 4:5 frame, so nothing jumps around. Swipe sideways, with dots underneath. Three lines of text sit below the photos, with "Read more".</p>
+      <div class="frame"><iframe src="mobile-demo.html?opt=c" title="Option C"></iframe></div>
+    </div>
+  </div>
+</body>
+</html>

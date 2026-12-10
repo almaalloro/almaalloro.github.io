@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phone option demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Phone-only demo for _design/mobile-options.html. Not part of the live site. */
+  :root {
+    --paper: #f7f1dc; --ink: #1b2a78;
+    --sans: 'Inter Tight', "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --row: 44px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+  img { display: block; }
+  a { color: inherit; }
+  header { padding: 10px 12px; border-bottom: 2px solid var(--ink); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+
+  .row {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; height: var(--row); padding: 0 12px;
+    background: var(--paper); color: var(--ink);
+    border: 0; border-bottom: 2px solid var(--ink);
+    font: inherit; text-align: left; cursor: pointer;
+    position: sticky; top: 0; z-index: 5;
+  }
+  .row h2 { flex: 1; min-width: 0; font: 500 24px/1 var(--sans); letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .sign { width: 14px; font: 400 20px var(--mono); transition: transform .35s; }
+  .row .count { display: none; font: 400 12px var(--mono); letter-spacing: .06em; }
+  .row .info-btn { display: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid currentColor; font: 400 14px/23px var(--mono); text-align: center; }
+  .project.open > .row { background: var(--ink); color: var(--paper); }
+  .project.open > .row .sign { transform: rotate(45deg); }
+  .project.open > .row .count { display: block; }
+  .page-row { background: var(--ink); color: var(--paper); border-bottom-color: var(--paper); position: static; }
+
+  .drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.6,0,.2,1); }
+  .project.open .drawer { grid-template-rows: 1fr; border-bottom: 2px solid var(--ink); }
+  .drawer-inner { overflow: hidden; min-height: 0; }
+
+  .text { padding: 16px 12px 20px; }
+  .label { display: block; margin-bottom: 10px; font: 400 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .text p + p { margin-top: .8em; }
+
+  .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip img { flex: 0 0 100%; width: 100%; scroll-snap-align: start; }
+
+  /* ---------- A · Swipe + (i) ---------- */
+  .opt-a .project.open > .row .info-btn { display: block; }
+  .opt-a .project.info > .row .info-btn { background: var(--paper); color: var(--ink); }
+  .opt-a .text { display: none; border-bottom: 2px solid var(--ink); }
+  .opt-a .project.info .text { display: block; }
+  .opt-a .strip { align-items: flex-start; transition: height .3s; }
+  .opt-a .strip img { height: auto; }
+
+  /* ---------- B · Scroll down ---------- */
+  .opt-b .strip { display: block; overflow: visible; }
+  .opt-b .strip img { width: 100%; height: auto; border-top: 2px solid var(--ink); }
+  .opt-b .project.open > .row .count { display: none; }
+
+  /* ---------- C · Framed carousel ---------- */
+  .opt-c .strip { aspect-ratio: 4 / 5; }
+  .opt-c .strip img { height: 100%; object-fit: cover; }
+  .opt-c .dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 0; }
+  .opt-c .dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--ink); }
+  .opt-c .dots i.on { background: var(--ink); }
+  .opt-c .text { padding-top: 8px; }
+  .opt-c .text .body { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .opt-c .project.more .text .body { display: block; }
+  .opt-c .more-btn { margin-top: 6px; font: 400 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: none; border: 0; border-bottom: 1px solid; color: inherit; cursor: pointer; }
+  .opt-c .project.open > .row .count { display: none; }
+  .dots, .more-btn { display: none; }
+  .opt-c .dots, .opt-c .more-btn { display: flex; }
+  .opt-c .more-btn { display: inline-block; }
+
+  footer { padding: 16px 12px 40px; font-size: 14px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<header>Alma Alloro</header>
+<main id="list"></main>
+<a class="row page-row" href="#"><h2>About</h2></a>
+<a class="row page-row" href="#"><h2>Texts</h2></a>
+<footer>About · Texts · Instagram · SoundCloud · Imprint</footer>
+
+<script>
+  const opt = (new URLSearchParams(location.search).get('opt') || 'a').toLowerCase();
+  document.body.classList.add('opt-' + opt);
+
+  const projects = [
+    { id: "textile-market", title: "Textile Market", meta: "Textile | 2022",
+      text: "Textile Market is an experiment featuring a selection of my textile patchwork works, created using repurposed and discarded materials, in accordance with the principles of zero-waste, in a new performative yet utilitarian format. The centerpiece of the exhibition was a large-scale patchwork quilt with interwoven patterns that invite the viewer to find “sub-compositions” within the work and to purchase unspecified fragments of it that are not predetermined.",
+      images: ["textile5.jpg", "textile6.jpg", "textile3.jpg", "textile2.jpg", "textile1.jpg"] },
+    { id: "dontlookback", title: "Dont Look Back", meta: "Interactive art | 2021",
+      text: "Don't Look Back is an artist-made platform allowing participants to create spontaneous abstract animation. It is both a set of digital tools and a paradigm.",
+      images: ["3.gif", "6.gif", "4.gif", "dontlookback.png"] },
+    { id: "masks", title: "The Day the City Wall Unraveled", meta: "Textile / Video | 2021",
+      text: "The Day The City Wall Unraveled is a fabric of 55 hand-sewn face masks, created and distributed by myself to friends, during the first lockdown. As I created the masks I began to scan them into digital format. The result is an animation work with an accompanying soundtrack created entirely from sound samples of my sewing machine at work.",
+      images: ["mask6.jpg", "mask4.jpg", "mask5.jpg", "mask3.jpg"] },
+    { id: "1003", title: "10.03.space", meta: "Website / Interactive | 2021",
+      text: "10-03.space is a multimedia platform which traces the path of society during a year of pandemic.",
+      images: ["maskbw7.gif", "1003.png"] },
+    { id: "textilefactory", title: "Trouble at the Textile Factory", meta: "Textile / Video | 2018",
+      text: "I staged a theatrical scene depicting the story of a textile factory that has transformed into an anthropomorphic being.",
+      images: ["textilefactory1.jpeg", "textilefactory2.jpeg", "textilefactory4.jpeg", "textilefactory6.jpeg", "textilefactory7.jpeg"] },
+    { id: "bigscreen", title: "Big Screen", meta: "Textile / Video | 2017",
+      text: "A body of work consists of a series of large-scale patchwork quilts, carefully crafted to generate animated abstract films.",
+      images: ["bigscreen_hero.jpg", "bigscreen1.jpg", "bigscreen2.jpg", "bigscreen3.jpg", "bigscreen4.jpg"] },
+    { id: "remixing", title: "Remixing Big Screen", meta: "Textile / Video | 2018",
+      text: "Remixing Big Screen reinterprets a selection of patches that were excluded from Big Screen.",
+      images: ["remixing_hero.jpg", "remixing1.jpg"] },
+    { id: "10seconds", title: "10 Seconds", meta: "Drawing / Video | 2014",
+      text: "", images: ["10second_hero.jpeg", "10second1.jpg", "10second2.jpg"] },
+  ];
+
+  const text = p => `<div class="text"><span class="label">${p.meta}</span><div class="body"><p>${p.text}</p></div><button class="more-btn">Read more</button></div>`;
+  const strip = p => `<div class="strip">${p.images.map(f => `<img src="../${f}" alt="" loading="lazy">`).join("")}</div>`
+                   + `<div class="dots">${p.images.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`;
+
+  document.getElementById("list").innerHTML = projects.map(p => `
+    <section class="project" id="${p.id}">
+      <button class="row"><span class="sign">+</span><h2>${p.title}</h2>
+        <span class="info-btn">i</span><span class="count">1 / ${p.images.length}</span></button>
+      <div class="drawer"><div class="drawer-inner">
+        ${opt === "c" ? strip(p) + text(p) : text(p) + strip(p)}
+      </div></div>
+    </section>`).join("");
+
+  document.querySelectorAll(".project").forEach(sec => {
+    const row = sec.querySelector(".row"), s = sec.querySelector(".strip");
+    const imgs = [...s.querySelectorAll("img")], dots = [...sec.querySelectorAll(".dots i")];
+    const update = () => {
+      const i = Math.round(s.scrollLeft / s.clientWidth) || 0;
+      sec.querySelector(".count").textContent = `${i + 1} / ${imgs.length}`;
+      dots.forEach((d, k) => d.classList.toggle("on", k === i));
+      if (opt === "a" && imgs[i] && imgs[i].offsetHeight) s.style.height = imgs[i].offsetHeight + "px";
+    };
+    s.addEventListener("scroll", update, { passive: true });
+    imgs.forEach(im => im.addEventListener("load", update));
+    sec.querySelector(".more-btn").onclick = () => sec.classList.toggle("more");
+    row.addEventListener("click", e => {
+      if (e.target.closest(".info-btn")) { sec.classList.toggle("info"); return; }
+      const opening = !sec.classList.contains("open");
+      document.querySelectorAll(".project.open").forEach(o => o.classList.remove("open", "info", "more"));
+      if (opening) {
+        sec.classList.add("open"); s.scrollLeft = 0;
+        imgs.forEach(im => im.loading = "eager");
+        setTimeout(() => { row.scrollIntoView({ behavior: "smooth", block: "start" }); update(); }, 520);
+      }
+    });
+  });
+
+  // open the first project so the option is visible right away
+  document.querySelector(".project .row").click();
+</script>
+</body>
+</html>
