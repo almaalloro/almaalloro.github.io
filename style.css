@@ -788,10 +788,10 @@ width: unset;
 
 /* --- sideways strip --- */
 .strip {
-  display: flex; height: 100%;
+  display: flex; gap: 24px; height: 100%;   /* 24px of space between photos */
   overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scroll-padding-left: var(--side);
+  scroll-padding-left: calc(var(--side) + 24px);
   scrollbar-width: thin; scrollbar-color: var(--ink) transparent;
   overscroll-behavior-x: contain;
 }
@@ -799,7 +799,7 @@ width: unset;
 .strip .media {
   scroll-snap-align: start;
   width: auto; max-width: none;
-  border: 0; border-right: 2px solid var(--ink);
+  border: 0;
 }
 .strip img.media { object-fit: cover; }
 .strip img.pixel { image-rendering: pixelated; aspect-ratio: 1; }
