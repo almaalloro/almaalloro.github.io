@@ -769,15 +769,14 @@ header { z-index: 999; }   /* the header always stays above everything */
 .project.open > .row .meta { display: none; }
 .project.open > .row .count { display: block; }
 
-/* About / Texts rows: reversed colours.
-   Same blue lines as the other rows, with a 2px off-white gap
-   between each line and the blue block. */
+/* About / Texts rows: reversed colours, no borders,
+   just one 2px line between About and Texts. */
 .home .row.page {
   position: static;
   background: var(--ink); color: var(--paper);
-  border-bottom-color: var(--ink);
-  box-shadow: inset 0 2px 0 var(--paper), inset 0 -2px 0 var(--paper);
+  border-bottom: 0;
 }
+.home .row.page + .row.page { border-top: 2px solid var(--paper); }
 .home .row.page:hover { background: var(--paper); color: var(--ink); }
 
 /* --- slide-down drawer --- */
