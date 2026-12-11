@@ -910,3 +910,11 @@ footer .foot-imprint { grid-column: 2; grid-row: 2; align-self: end; }
 @media (max-width: 600px) {
   footer .foot-label { width: 96px; }
 }
+
+/* Footer sits at the bottom of the screen on short pages,
+   and after the content on long ones. */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > * { flex-shrink: 0; }
+body > footer { margin-top: auto; }
+/* Homepage has no floating "home" button on phones, so no extra space under the footer. */
+@media (max-width: 860px) { .home footer { padding-bottom: 12px; } }
