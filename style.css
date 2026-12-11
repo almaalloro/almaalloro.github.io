@@ -918,3 +918,4 @@ body > * { flex-shrink: 0; }
 body > footer { margin-top: auto; }
 /* Homepage has no floating "home" button on phones, so no extra space under the footer. */
 @media (max-width: 860px) { .home footer { padding-bottom: 12px; } }
+footer { border-top: 0; }
