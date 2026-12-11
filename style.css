@@ -890,3 +890,23 @@ header { z-index: 999; }   /* the header always stays above everything */
     border: 0; border-top: 2px solid var(--ink);
   }
 }
+
+/* Footer: one size down, two short rows (like a contact card),
+   imprint on the right. */
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 8px;
+  padding: 16px 24px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+footer .foot-row { grid-column: 1; display: flex; }
+footer .foot-label { width: 120px; flex: none; font-weight: 400; }
+footer .foot-imprint { grid-column: 2; grid-row: 2; align-self: end; }
+@media (max-width: 860px) {
+  footer { padding: 12px 12px 96px 12px; }
+}
+@media (max-width: 600px) {
+  footer .foot-label { width: 96px; }
+}
