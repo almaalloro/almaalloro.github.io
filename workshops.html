@@ -1,59 +1,99 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="Alma Alloro " content="◢◢◢">
-  <title>Alma Alloro - Workshops</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshops · Alma Alloro</title>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="style.css?v=8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<style>
-
-
-span {
-    font-weight: 600;
-}
-
-
-p a {
- border-bottom: 1px solid;
-}
-
-p a:hover {
-  font-style: italic;
-}
-
-</style>
-
-<body>
+<body class="home">
 
 <header>
-
-
   <div>
-      <h1> <a href="index.html">Alma Alloro </a></h1>
+    <h1><a href="index.html">Alma Alloro</a></h1>
   </div>
-  <div>
-    <nav>
-    
-    </nav>
-  </div>
-
 </header>
 
+<!--
+  WORKSHOPS: same layout as the homepage projects.
+  To add a workshop, copy one <section class="project"> ... </section> block
+  and change id, title, meta, text and photos.
+-->
 
+<main class="projects">
 
-<section class="about" style="margin-bottom: 96px; margin-left:24px;">
+  <section class="project" id="quilting-as-art">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>Quilting As Art</h2>
+      <span class="meta">Workshop</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Workshop</span>
+            <p>Text coming soon.</p>
+          </div>
+          <img class="media" src="workshop-quilting-art-1.jpg" width="1500" height="2000" alt="Quilting As Art workshop" loading="lazy">
+          <img class="media" src="workshop-quilting-art-2.jpg" width="1500" height="2000" alt="Quilting As Art workshop" loading="lazy">
+          <img class="media" src="workshop-quilting-art-3.jpg" width="1500" height="2000" alt="Quilting As Art workshop" loading="lazy">
+          <img class="media" src="workshop-quilting-art-4.jpg" width="1500" height="2000" alt="Quilting As Art workshop" loading="lazy">
+          <img class="media" src="workshop-quilting-art-5.jpg" width="1500" height="2000" alt="Quilting As Art workshop" loading="lazy">
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
 
-  <h2>WORKSHOPS</h2>
-  <p><br>Coming soon.<br><br></p>
+  <section class="project" id="make-a-baby-quilt">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>Make A Baby Quilt</h2>
+      <span class="meta">Workshop</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Workshop</span>
+            <p>Text coming soon.</p>
+          </div>
+          <img class="media" src="workshop-baby-quilt-1.jpg" width="1500" height="2000" alt="Make A Baby Quilt workshop" loading="lazy">
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
 
+  <section class="project" id="quilting-essentials">
+    <button class="row" aria-expanded="false">
+      <span class="sign">+</span>
+      <h2>Quilting Essentials</h2>
+      <span class="meta">Workshop</span>
+      <span class="count"></span>
+    </button>
+    <div class="drawer"><div class="drawer-inner">
+      <div class="stage">
+        <button class="arrow prev" aria-label="Previous">&larr;</button>
+        <div class="strip">
+          <div class="project-text">
+            <span class="label">Workshop</span>
+            <p>Text coming soon.</p>
+          </div>
 
-<div class="backto">
-  <a href="index.html">&larr; home</a>
-</div>
+        </div>
+        <button class="arrow next" aria-label="Next">&rarr;</button>
+      </div>
+    </div></div>
+  </section>
 
-</section>
+</main>
 
 <footer>
   <div class="foot-row"><span class="foot-label">Contact</span><a href="mailto:bikecore@gmail.com">bikecore@gmail.com</a></div>
@@ -61,5 +101,6 @@ p a:hover {
   <a class="foot-imprint" href="imprint.html">Imprint</a>
 </footer>
 
+<script src="projects.js?v=3"></script>
 </body>
 </html>
