@@ -919,3 +919,6 @@ body > footer { margin-top: auto; }
 /* Homepage has no floating "home" button on phones, so no extra space under the footer. */
 @media (max-width: 860px) { .home footer { padding-bottom: 12px; } }
 footer { border-top: 0; }
+/* Workshops page uses the homepage layout but keeps the "← home" button,
+   so phones need the room under the footer back. */
+@media (max-width: 860px) { .workshops footer { padding-bottom: 96px; } }
