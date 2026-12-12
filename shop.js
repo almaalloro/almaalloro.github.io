@@ -57,7 +57,7 @@
     cur = S.items[idx];
     $('vcat').textContent = cats[cur.category] || '';
     $('vtitle').textContent = cur.title;
-    $('vdl').innerHTML = `<dt>Material</dt><dd>${esc(cur.material)}</dd><dt>Size</dt><dd>${esc(cur.size)}</dd><dt>Price</dt><dd class="${soldCls(cur)}">${esc(cur.price)}</dd><dt>Status</dt><dd>${esc(cur.status)}</dd>`;
+    $('vdl').innerHTML = (cur.year ? `<dt>Year</dt><dd>${esc(cur.year)}</dd>` : '') + `<dt>Material</dt><dd>${esc(cur.material)}</dd><dt>Size</dt><dd>${esc(cur.size)}</dd><dt>Price</dt><dd class="${soldCls(cur)}">${esc(cur.price)}</dd><dt>Status</dt><dd>${esc(cur.status)}</dd>`;
     $('vdesc').textContent = cur.text || '';
     // Buy: goes to the item's Stripe payment link if it has one, otherwise opens an email.
     $('vbuy').innerHTML = isSold(cur)
