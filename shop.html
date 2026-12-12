@@ -6,8 +6,9 @@
   <title>Shop · Alma Alloro</title>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="shop.css?v=1">
 </head>
-<body class="home workshops shop">
+<body class="shop">
 
 <header>
   <div>
@@ -15,13 +16,29 @@
   </div>
 </header>
 
-<!--
-  SHOP: placeholder for now. Art for sale and merch will go here.
--->
+<div class="shop-head"><h2>Shop</h2></div>
+<div class="filters" id="filters"></div>
+<main class="grid" id="grid"></main>
 
-<section class="about" style="margin-left: 24px;">
-  <h2>Shop</h2>
-  <p><br>Coming soon.<br><br></p>
+<!-- item view: opens when the address ends in #item-id -->
+<section class="view" id="view" aria-modal="true">
+  <div class="stagecol">
+    <div class="stage" id="stage">
+      <button class="parrow pprev" id="pprev" aria-label="Previous photo">&larr;</button>
+      <img id="big" alt="">
+      <button class="parrow pnext" id="pnext" aria-label="Next photo">&rarr;</button>
+      <span class="hint mono">Click photo to zoom</span>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+  <div class="item-info">
+    <div class="top"><span class="mono" id="vcat"></span><button class="close" id="close">Close &times;</button></div>
+    <h3 id="vtitle"></h3>
+    <dl id="vdl"></dl>
+    <p class="desc" id="vdesc"></p>
+    <div id="vbuy"></div>
+    <div class="pager"><a href="#" class="mono" id="iprev">&larr; Previous item</a><a href="#" class="mono" id="inext">Next item &rarr;</a></div>
+  </div>
 </section>
 
 <div class="backto">
@@ -34,5 +51,30 @@
   <a class="foot-imprint" href="imprint.html">Imprint</a>
 </footer>
 
+<!--
+  SHOP ITEMS: edit this list.
+  - id: short name used in the item's link (shop.html#id). Letters, numbers and dashes.
+  - category: one of the keys in "categories".
+  - photos: file names, first one is shown in the grid. "ph:3:2" is an empty
+    placeholder frame (3 wide, 2 high) until there is a real photo.
+  - status: "Available" or "Sold" (or e.g. "3 left").
+  - buy: Stripe payment link (https://buy.stripe.com/...). Leave it out and the
+    Buy button opens an email instead.
+-->
+<script>
+window.SHOP = {
+  email: 'bikecore@gmail.com',
+  categories: { c1: 'Category 1', c2: 'Category 2', c3: 'Category 3' },
+  items: [
+    { id: 'item-1', title: 'Item name 1', category: 'c1', material: 'Material', size: 'Size', price: '€00', status: 'Available', text: 'Short description.', photos: ['ph:3:2', 'ph:4:5', 'ph:1:1'] },
+    { id: 'item-2', title: 'Item name 2', category: 'c1', material: 'Material', size: 'Size', price: '€00', status: 'Sold',      text: 'Short description.', photos: ['ph:4:5', 'ph:3:2'] },
+    { id: 'item-3', title: 'Item name 3', category: 'c2', material: 'Material', size: 'Size', price: '€00', status: 'Available', text: 'Short description.', photos: ['ph:16:9', 'ph:4:5'] },
+    { id: 'item-4', title: 'Item name 4', category: 'c2', material: 'Material', size: 'Size', price: '€00', status: 'Available', text: 'Short description.', photos: ['ph:1:1'] },
+    { id: 'item-5', title: 'Item name 5', category: 'c3', material: 'Material', size: 'Size', price: '€00', status: 'Available', text: 'Short description.', photos: ['ph:2:3', 'ph:3:2', 'ph:4:5'] },
+    { id: 'item-6', title: 'Item name 6', category: 'c3', material: 'Material', size: 'Size', price: '€00', status: 'Sold',      text: 'Short description.', photos: ['ph:3:2'] },
+  ]
+};
+</script>
+<script src="shop.js?v=1"></script>
 </body>
 </html>
