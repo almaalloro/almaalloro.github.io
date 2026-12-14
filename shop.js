@@ -45,9 +45,14 @@
     thumbs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === pic));
   }
 
+  // "Inquire for price" items (or no price at all) get an enquiry email instead of a buy email.
+  const isInquire = it => !it.price || /inquire/i.test(it.price);
+
   function mailto(it) {
-    const subject = `Shop enquiry: ${it.title}`;
-    const body = `Hi Alma,\n\nI'd like to buy "${it.title}" (${it.price}).\n\nName:\nShipping address:\n\nThank you!`;
+    const subject = isInquire(it) ? `Inquiry: ${it.title}` : `Shop enquiry: ${it.title}`;
+    const body = isInquire(it)
+      ? `Hi Alma,\n\nI'm interested in "${it.title}". Could you tell me the price?\n\nName:\nCity / country:\n\nThank you!`
+      : `Hi Alma,\n\nI'd like to buy "${it.title}" (${it.price}).\n\nName:\nShipping address:\n\nThank you!`;
     return `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -57,7 +62,10 @@
     cur = S.items[idx];
     $('vcat').textContent = cats[cur.category] || '';
     $('vtitle').textContent = cur.title;
-    $('vdl').innerHTML = (cur.year ? `<dt>Year</dt><dd>${esc(cur.year)}</dd>` : '') + `<dt>Material</dt><dd>${esc(cur.material)}</dd><dt>Size</dt><dd>${esc(cur.size)}</dd><dt>Price</dt><dd class="${soldCls(cur)}">${esc(cur.price)}</dd><dt>Status</dt><dd>${esc(cur.status)}</dd>`;
+    // only the details that are filled in are shown
+    $('vdl').innerHTML = [['Year', cur.year], ['Material', cur.material], ['Size', cur.size], ['Price', cur.price], ['Status', cur.status]]
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<dt>${k}</dt><dd${k === 'Price' ? ` class="${soldCls(cur)}"` : ''}>${esc(v)}</dd>`).join('');
     $('vdesc').textContent = cur.text || '';
     // Buy: goes to the item's Stripe payment link if it has one, otherwise opens an email.
     $('vbuy').innerHTML = isSold(cur)
@@ -65,7 +73,7 @@
       : cur.buy
         ? `<a class="pill" href="${esc(cur.buy)}">Buy &rarr;</a>
            <p class="alt" style="margin-top:10px">Questions? <a href="${mailto(cur)}" style="border-bottom:1px solid">Write to me</a></p>`
-        : `<a class="pill" href="${mailto(cur)}">Buy by email &rarr;</a>
+        : `<a class="pill" href="${mailto(cur)}">${isInquire(cur) ? 'Inquire by email' : 'Buy by email'} &rarr;</a>
            <p class="alt" style="margin-top:10px">or write to ${S.email}<button type="button" id="copy">Copy</button></p>`;
     const copy = $('copy');
     if (copy) copy.onclick = () => navigator.clipboard.writeText(S.email).then(() => { copy.textContent = 'Copied'; });

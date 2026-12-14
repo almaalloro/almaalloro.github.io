@@ -57,6 +57,8 @@
   - category: one of the keys in "categories".
   - photos: file names, first one is shown in the grid. "ph:3:2" is an empty
     placeholder frame (3 wide, 2 high) until there is a real photo.
+  - price: e.g. "€50", or "Inquire for price" (the button then says "Inquire by email").
+  - year, material, size: leave empty ('') to hide that line.
   - status: "Available" or "Sold" (or e.g. "3 left").
   - buy: Stripe payment link (https://buy.stripe.com/...). Leave it out and the
     Buy button opens an email instead.
@@ -64,7 +66,7 @@
 <script>
 window.SHOP = {
   email: 'bikecore@gmail.com',
-  categories: { print: 'Print' },
+  categories: { print: 'Print', drawing: 'Drawing' },
   items: [
     { id: 'print-01', title: 'Eggy Flowers', category: 'print', year: '2023', material: 'Ink on paper', size: '21 × 27 cm', price: '€50', status: 'Available', text: '', photos: ['shop-print-01.jpg', 'shop-print-01-detail.jpg'] },
     { id: 'print-02', title: 'Print 02', category: 'print', year: '2023', material: 'Ink on paper', size: '21 × 27 cm', price: '€50', status: 'Available', text: '', photos: ['shop-print-02.jpg', 'shop-print-02-detail.jpg'] },
@@ -98,9 +100,20 @@ window.SHOP = {
     { id: 'print-30', title: 'Print 30', category: 'print', year: '2023', material: 'Ink on paper', size: '21 × 27 cm', price: '€50', status: 'Available', text: '', photos: ['shop-print-30.jpg'] },
     { id: 'print-31', title: 'Print 31', category: 'print', year: '2023', material: 'Ink on paper', size: '21 × 27 cm', price: '€50', status: 'Available', text: '', photos: ['shop-print-31.jpg'] },
     { id: 'print-32', title: 'Print 32', category: 'print', year: '2023', material: 'Ink on paper', size: '21 × 27 cm', price: '€50', status: 'Available', text: '', photos: ['shop-print-32.jpg'] },
+    { id: 'drawing-01', title: 'Untitled (dfcuioaedjlas)', category: 'drawing', year: '2015', material: 'Self-made stamps and Letraset', size: '36 × 52 cm', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-01.jpg', 'shop-drawing-01-detail.jpg'] },
+    { id: 'drawing-02', title: 'The Big Round Object in the Room', category: 'drawing', year: '2018', material: 'Graphic markers on paper', size: '36 × 36 cm', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-02.jpg'] },
+    { id: 'drawing-03', title: 'All Of Me', category: 'drawing', year: '2017', material: 'Graphic markers on paper', size: '36 × 26 cm', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-03.jpg'] },
+    { id: 'drawing-04', title: 'Fashionistas', category: 'drawing', year: '2017', material: 'Graphic markers on paper', size: '36 × 26 cm', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-04.jpg'] },
+    { id: 'drawing-05', title: 'Still Life with a Slice of Dragonfruit', category: 'drawing', year: '2015', material: 'Pen on paper', size: '36 × 36 cm', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-05.jpg'] },
+    { id: 'drawing-06', title: 'Alma Is Going To The Gym', category: 'drawing', year: '2017', material: 'Graphic markers on paper', size: '36 × 26 cm', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-06.jpg'] },
+    { id: 'drawing-07', title: 'Hold On Tight', category: 'drawing', year: '', material: '', size: '', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-07.jpg', 'shop-drawing-07-detail.jpg'] },
+    { id: 'drawing-08', title: 'Fashionistas II', category: 'drawing', year: '', material: '', size: '', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-08.jpg', 'shop-drawing-08-detail.jpg'] },
+    { id: 'drawing-09', title: 'A Room and a House Plant', category: 'drawing', year: '2015', material: 'Pen on paper', size: '36 × 36 cm', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-09.jpg', 'shop-drawing-09-2.jpg', 'shop-drawing-09-detail.jpg'] },
+    { id: 'drawing-10', title: 'A Bird', category: 'drawing', year: '2017', material: 'Graphic markers on paper', size: '26 × 26 cm', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-10.jpg'] },
+    { id: 'drawing-11', title: 'This Is Not What I Imagined', category: 'drawing', year: '', material: '', size: '', price: 'Inquire for price', status: 'Available', text: '', photos: ['shop-drawing-11.jpg'] },
   ]
 };
 </script>
-<script src="shop.js?v=2"></script>
+<script src="shop.js?v=3"></script>
 </body>
 </html>
