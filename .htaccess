@@ -1,0 +1,4 @@
+# SiteGround: do not keep full-page copies of the HTML, so new uploads show up right away.
+<IfModule mod_headers.c>
+Header set X-Cache-Enabled "False"
+</IfModule>
