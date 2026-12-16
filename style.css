@@ -857,6 +857,13 @@ header { z-index: 999; }   /* the header always stays above everything */
 .stage .next { right: 16px; }
 .stage.at-start .prev, .stage.at-end .next { opacity: 0; pointer-events: none; }
 
+/* --- wider screens: the title column stops growing at --title-col, so the
+   project details stay close to the titles instead of at the far right edge.
+   (Below that width nothing changes: details stay right-aligned.) --- */
+@media (min-width: 861px) {
+  .home .row h2 { max-width: var(--title-col, 760px); }
+}
+
 /* --- tablets and narrow desktop windows: same layout, slimmer text column --- */
 @media (min-width: 601px) and (max-width: 860px) {
   .home { --side: 280px; }
