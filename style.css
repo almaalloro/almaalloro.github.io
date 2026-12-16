@@ -860,7 +860,7 @@ header { z-index: 999; }   /* the header always stays above everything */
 /* --- wider screens: the title column stops growing at --title-col, so the
    project details stay close to the titles instead of at the far right edge.
    (Below that width nothing changes: details stay right-aligned.) --- */
-@media (min-width: 861px) {
+@media (min-width: 2000px) {
   .home .row h2 { max-width: var(--title-col, 900px); }
 }
 
