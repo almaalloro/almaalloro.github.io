@@ -14,14 +14,21 @@
   const isSold = it => it.status.toLowerCase() === 'sold';
   const soldCls = it => isSold(it) ? ' sold' : '';
 
+  // shop.html#category-key opens the shop on that category (used by "Purchase a voucher")
+  function showCategory(f) {
+    filters.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.f === f));
+    document.querySelectorAll('.shop .card').forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
+  }
+
   // filters (only shown when there is more than one category)
   const cats = S.categories, filters = $('filters');
   if (Object.keys(cats).length > 1) {
     filters.innerHTML = '<button class="on" data-f="all">All</button>' +
       Object.entries(cats).map(([k, v]) => `<button data-f="${k}">${esc(v)}</button>`).join('');
     filters.querySelectorAll('button').forEach(b => b.onclick = () => {
-      filters.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-      document.querySelectorAll('.shop .card').forEach(c => c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f));
+      const f = b.dataset.f;
+      history.replaceState('', '', f === 'all' ? location.pathname + location.search : '#' + f);
+      showCategory(f);
     });
   } else filters.remove();
 
@@ -97,7 +104,7 @@
     cur = null;
   }
 
-  function route() { const h = decodeURIComponent(location.hash.slice(1)); h ? openItem(h) : closeView(); }
+  function route() { const h = decodeURIComponent(location.hash.slice(1)); if (Object.hasOwn(cats, h)) { closeView(); showCategory(h); } else h ? openItem(h) : closeView(); }
 
   grid.addEventListener('click', e => { if (e.target.closest('.card')) fromGrid = true; });
   $('close').onclick = () => {

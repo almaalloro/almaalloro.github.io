@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ===== Colours =====
    The whole site uses only these two colours.
@@ -732,6 +732,21 @@ width: unset;
   --panel: calc(100dvh / var(--z, 1) - var(--header) - var(--row));
 }
 
+/* "Purchase a voucher" button: stays in the bottom right corner of the screen */
+.cta {
+  right: 24px; bottom: 24px; z-index: 998;
+  position: fixed; width: 250px; height: 250px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--ink); text-align: center;
+}
+.cta svg { position: absolute; inset: 0; overflow: visible; }
+.cta polygon { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.cta b, .cta span { position: relative; }
+.cta b { font: 400 34px/1.08 'Anton', Impact, sans-serif; text-transform: uppercase; }
+.cta span { margin-top: 8px; font-size: 14px; line-height: 1.25; }
+.cta:hover, .cta:visited:hover { color: var(--paper); }
+.cta:hover polygon { fill: var(--ink); }
+
 header { z-index: 999; }   /* the header always stays above everything */
 .projects { margin-top: var(--header); }
 .home .project { padding: 0; border: 0; }
@@ -939,3 +954,18 @@ footer { border-top: 0; }
 /* Workshops page uses the homepage layout but keeps the "← home" button,
    so phones need the room under the footer back. */
 @media (max-width: 860px) { .workshops footer { padding-bottom: 96px; } }
+/* Pages with the voucher button: keep the footer (imprint) clear of it. */
+.cta ~ footer { padding-right: 298px; }
+@media (max-width: 860px) {
+  .cta { right: 12px; bottom: 12px; }
+  .home .cta ~ footer { padding-right: 12px; padding-bottom: 274px; }
+}
+@media (max-width: 600px) {
+  .cta { width: 176px; height: 176px; }
+  .cta b { font-size: 23px; }
+  .cta span { margin-top: 5px; font-size: 11px; }
+  /* imprint goes under the other footer lines, on the left */
+  .home .cta ~ footer { padding-bottom: 118px; }
+  .cta ~ footer .foot-label { width: 76px; }
+  .cta ~ footer .foot-imprint { grid-column: 1; grid-row: 3; }
+}
